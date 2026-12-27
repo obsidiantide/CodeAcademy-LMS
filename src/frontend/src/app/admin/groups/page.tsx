@@ -81,10 +81,10 @@ export default function GroupsPage() {
 
     try {
       const [semRes, groupRes, studRes, teachRes] = await Promise.all([
-        fetch(`${apiUrl}/api/group/semesters`, { headers }),
+        fetch(`${apiUrl}/api/semester`, { headers }),
         fetch(`${apiUrl}/api/group`, { headers }),
-        fetch(`${apiUrl}/api/student`, { headers }),
-        fetch(`${apiUrl}/api/teacher`, { headers }),
+        fetch(`${apiUrl}/api/student/all`, { headers }),
+        fetch(`${apiUrl}/api/teacher/all`, { headers }),
       ]);
 
       if (semRes.ok) setSemesters(await semRes.json());
