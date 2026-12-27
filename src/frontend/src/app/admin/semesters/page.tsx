@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useToast } from "@/context/ToastContext";
 import { SkeletonCard, SkeletonTable } from "@/components/Skeleton";
 import ConfirmDialog from "@/components/ConfirmDialog";
+import { API_URL } from "@/lib/api";
 
 interface Semester {
   id: string;
@@ -41,8 +42,7 @@ export default function SemestersPage() {
   const fetchSemesters = async () => {
     setLoading(true);
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://localhost:7109";
-      const response = await fetch(`${apiUrl}/api/semester`, { headers: getHeaders() });
+      const response = await fetch(`${API_URL}/api/semester`, { headers: getHeaders() });
       if (!response.ok) throw new Error("Failed to load semesters");
       const data = await response.json();
       setSemesters(data.items || data);
@@ -61,8 +61,7 @@ export default function SemestersPage() {
     e.preventDefault();
     setCreateLoading(true);
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://localhost:7109";
-      const response = await fetch(`${apiUrl}/api/semester`, {
+      const response = await fetch(`${API_URL}/api/semester`, {
         method: "POST",
         headers: getHeaders(),
         body: JSON.stringify({ name, startDate, endDate }),
@@ -93,8 +92,7 @@ export default function SemestersPage() {
   const handleConfirmDelete = async () => {
     if (!targetSemester) return;
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://localhost:7109";
-      const response = await fetch(`${apiUrl}/api/semester/${targetSemester.id}`, {
+      const response = await fetch(`${API_URL}/api/semester/${targetSemester.id}`, {
         method: "DELETE",
         headers: getHeaders(),
       });

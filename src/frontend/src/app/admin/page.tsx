@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useToast } from "@/context/ToastContext";
 import { SkeletonCard, SkeletonTable } from "@/components/Skeleton";
 import ConfirmDialog from "@/components/ConfirmDialog";
+import { API_URL } from "@/lib/api";
 
 interface Stats {
   totalStudents: number;
@@ -47,12 +48,11 @@ export default function AdminDashboardPage() {
     const [alerts, setAlerts] = useState<{type: string, message: string, severity: string}[]>([]);
 
     const fetchDashboardData = async () => {
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://localhost:7109";
     const headers = getHeaders();
 
     try {
       // Fetch stats
-      const statsRes = await fetch(`${apiUrl}/api/admin/stats`, { headers });
+      const statsRes = await fetch(`${API_URL}/api/admin/stats`, { headers });
       if (!statsRes.ok) {
         throw new Error("Failed to load dashboard metrics.");
       }
@@ -60,14 +60,14 @@ export default function AdminDashboardPage() {
       setStats(statsData);
 
       // Fetch alerts
-      const alertsRes = await fetch(`${apiUrl}/api/admin/alerts`, { headers });
+      const alertsRes = await fetch(`${API_URL}/api/admin/alerts`, { headers });
       if (alertsRes.ok) {
         const alertsData = await alertsRes.json();
         setAlerts(alertsData);
       }
 
       // Fetch groups
-      const groupsRes = await fetch(`${apiUrl}/api/group`, { headers });
+      const groupsRes = await fetch(`${API_URL}/api/group`, { headers });
       if (groupsRes.ok) {
         const groupsData = await groupsRes.json();
         setGroups(groupsData.items || groupsData); // handle paginated response if changed
@@ -93,8 +93,7 @@ export default function AdminDashboardPage() {
     if (!targetGroup) return;
 
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://localhost:7109";
-      const response = await fetch(`${apiUrl}/api/group/${targetGroup.id}`, {
+      const response = await fetch(`${API_URL}/api/group/${targetGroup.id}`, {
         method: "DELETE",
         headers: getHeaders(),
       });
