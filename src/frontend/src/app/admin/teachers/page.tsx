@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { API_URL } from "@/lib/api";
 
 interface Teacher {
   id: string;
@@ -17,9 +18,8 @@ export default function TeachersPage() {
   const fetchTeachers = async () => {
     try {
       const token = localStorage.getItem("accessToken");
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://localhost:7109";
       
-      const response = await fetch(`${apiUrl}/api/teacher`, {
+      const response = await fetch(`${API_URL}/api/teacher`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

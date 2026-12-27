@@ -8,6 +8,7 @@ import { FloatingLabelInput } from "@/components/FloatingLabelInput";
 import { SearchableCombobox, ComboboxOption } from "@/components/SearchableCombobox";
 import { Users, GraduationCap, Briefcase, Plus, Network, Shapes, Library, Trash2 } from "lucide-react";
 import ConfirmDialog from "@/components/ConfirmDialog";
+import { API_URL } from "@/lib/api";
 
 interface Semester {
   id: string;
@@ -76,15 +77,14 @@ export default function GroupsPage() {
   };
 
   const fetchResources = async () => {
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://localhost:7109";
     const headers = getHeaders();
 
     try {
       const [semRes, groupRes, studRes, teachRes] = await Promise.all([
-        fetch(`${apiUrl}/api/semester`, { headers }),
-        fetch(`${apiUrl}/api/group`, { headers }),
-        fetch(`${apiUrl}/api/student/all`, { headers }),
-        fetch(`${apiUrl}/api/teacher/all`, { headers }),
+        fetch(`${API_URL}/api/semester`, { headers }),
+        fetch(`${API_URL}/api/group`, { headers }),
+        fetch(`${API_URL}/api/student/all`, { headers }),
+        fetch(`${API_URL}/api/teacher/all`, { headers }),
       ]);
 
       if (semRes.ok) setSemesters(await semRes.json());
@@ -116,8 +116,7 @@ export default function GroupsPage() {
     e.preventDefault();
     setCreateLoading(true);
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://localhost:7109";
-      const response = await fetch(`${apiUrl}/api/group`, {
+      const response = await fetch(`${API_URL}/api/group`, {
         method: "POST",
         headers: getHeaders(),
         body: JSON.stringify({ name: groupName, semesterId }),
@@ -140,8 +139,7 @@ export default function GroupsPage() {
     e.preventDefault();
     setStudentLoading(true);
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://localhost:7109";
-      const response = await fetch(`${apiUrl}/api/group/${studentGroupId}/students`, {
+      const response = await fetch(`${API_URL}/api/group/${studentGroupId}/students`, {
         method: "POST",
         headers: getHeaders(),
         body: JSON.stringify({ groupId: studentGroupId, studentProfileId }),
@@ -163,8 +161,7 @@ export default function GroupsPage() {
     e.preventDefault();
     setTeacherLoading(true);
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://localhost:7109";
-      const response = await fetch(`${apiUrl}/api/group/${teacherGroupId}/teachers`, {
+      const response = await fetch(`${API_URL}/api/group/${teacherGroupId}/teachers`, {
         method: "POST",
         headers: getHeaders(),
         body: JSON.stringify({ groupId: teacherGroupId, teacherProfileId, subject: teacherSpec }),
@@ -186,8 +183,7 @@ export default function GroupsPage() {
   const handleConfirmDelete = async () => {
     if (!targetGroup) return;
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://localhost:7109";
-      const response = await fetch(`${apiUrl}/api/group/${targetGroup.id}`, {
+      const response = await fetch(`${API_URL}/api/group/${targetGroup.id}`, {
         method: "DELETE",
         headers: getHeaders(),
       });
